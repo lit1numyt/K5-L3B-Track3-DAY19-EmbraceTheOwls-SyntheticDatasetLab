@@ -41,7 +41,7 @@ Nhóm một người nên phụ trách cả hai phần:
 
 - **Task:** Countdown numbers puzzle — ghép `+ − × ÷` và dấu ngoặc từ các số cho trước để đạt target.
 - **Verifier kiểm gì:** phân tích biểu thức bằng AST (không `eval`); chỉ cho số nguyên và `+ − × ÷` + ngoặc; các số dùng phải là **tập con (multiset)** của các số đề cho; chia phải chia hết; mọi kết quả trung gian là số nguyên dương; giá trị cuối đúng bằng target. Trả về PASS/FAIL **kèm lý do**.
-- **Ca đã thử lừa:** model lười bỏ qua các số, chỉ viết thẳng target dưới dạng số (ví dụ `"104"`). Verifier ngây thơ kiểu `eval(expr)==target` sẽ **PASS** (dương tính giả). **Cách vá:** bước kiểm multiset ở trên loại nó vì `104` không nằm trong `[1,5,7,7,9]`; biến thể ngụy trang `100 + 4` cũng bị loại. Test `TestFoolTheVerifier` chứng minh cả hai (ngây thơ bị lừa, verifier thật chặn được).
+- **Ca đã thử lừa (v1 → v2):** verifier v1 kiểu `eval(expr)==target` bị **model lười** lừa (viết thẳng `"104"`), và còn **thực thi** cả câu tiêm mã `__import__(...)`. Vá thành v2: duyệt AST + kiểm multiset — `104` không nằm trong `[1,5,7,7,9]` nên bị loại, biến thể `100 + 4` cũng vậy, câu tiêm mã bị chặn mà không chạy. Harness [`solution/redteam.py`](solution/redteam.py) bắn **13 ca tấn công**: v2 chặn hết 13/13, v1 hỏng 5/13; rồi **chấm lại toàn bộ pool** `kept.jsonl` → 569/569 PASS, 0 dương tính giả.
 - **Dataset:** 300 task × 4 ứng viên = **1200 lượt sinh**; PASS 720, **giữ (unique) 569**, FAIL 480; pass rate **0.60**. Loại vì: dùng số không có 234, sai giá trị 134, chia không hết 112. Số đầy đủ ở `dataset/stats.json`.
 - **AI coding assistant:** có dùng Claude Code (Claude Opus 4.8) để dựng khung, viết verifier AST và phần sinh dữ liệu; mọi quyết định thiết kế, ca thử lừa và số liệu đều do mình xem lại và chạy lại.
 
@@ -52,6 +52,7 @@ Nhóm một người nên phụ trách cả hai phần:
   cd solution
   python3 -m unittest discover -s tests   # 12 test, OK
   python3 generate.py                     # in ra totals + ghi dataset/
+  python3 redteam.py                      # 13 ca tấn công + chấm lại pool (exit 0 = sạch)
   ```
 - Kiểm chứng độc lập: mỗi dòng trong `dataset/kept.jsonl` được chấm lại bằng `verify()` → 569/569 PASS, 0 lỗi.
 - Commit: `environment:` → `verifier:` → `tests:` → `generate:` → `dataset:` → `README:` (mỗi bước một commit).
