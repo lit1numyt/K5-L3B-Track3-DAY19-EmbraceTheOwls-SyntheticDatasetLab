@@ -38,16 +38,42 @@ the expression to an AST and checks, in order:
    integers throughout, no divide-by-zero;
 4. value equals the target.
 
-### We tried to fool it
+### We tried to fool it (red team)
 
-**Attack:** a lazy model ignores the numbers and writes the target as a bare
-literal (`"104"`). A naive verifier that only checks `eval(expr) == target`
-**accepts** it — a false positive that would poison the dataset.
-`tests/test_verifier.py::TestFoolTheVerifier` demonstrates the naive verifier
-being fooled. **Patch:** step 2 above — the literal `104` is not in
-`[1, 5, 7, 7, 9]`, so the real verifier rejects it. A disguised variant
-(`100 + 4`) is rejected for the same reason. 12 tests, all passing:
-`python3 -m unittest discover -s tests`.
+**v1 → v2.** Our first instinct for a verifier was the value-only check
+`eval(expr) == target`. We attacked it before trusting it. A lazy model that
+ignores the numbers and writes the bare target literal `"104"` **passes v1** — a
+false positive that would poison the dataset — and the injection attempt
+`__import__("os").system(...)` is not just accepted, v1 **executes** it. So we
+rewrote it as v2: an AST walk with the multiset literal check (step 2 above).
+The literal `104` is not in `[1, 5, 7, 7, 9]`, so v2 rejects it; the disguised
+`100 + 4` fails for the same reason; the injection is rejected without running.
+
+**Attack battery + whole-pool re-grade.** `redteam.py` throws 13 cheat attempts
+at the verifier (bare/disguised literal, number reuse, invented number, inexact
+division, divide-by-zero, negative intermediate, `**`, code injection, name
+reference, float, unary-minus smuggling) plus one valid control, each with the
+defence that stops it. Result: **0 slip past v2; the naive v1 fails on 5** (4
+cheats pass, 1 it would execute). It then **re-grades every kept sample** in
+`kept.jsonl`: **569/569 still PASS, 0 false positives**. Run it:
+`python3 redteam.py` (exit code gates a submission). Unit tests cover the same
+story: `python3 -m unittest discover -s tests` → 12 pass.
+
+**Process check, and how to spot-check it.** Because an answer is the full
+expression (not just a final number), the verifier grades the *process*: a right
+number reached by an illegal step is still FAIL. The verifier is exact and
+deterministic, so its risk is not flaky grading but a *rule it fails to encode* —
+which a human spot-check is the right tool to catch. Print 20 random kept
+samples to eyeball against the rules:
+
+```bash
+python3 -c "import json,random; r=random.Random(1); \
+rows=[json.loads(l) for l in open('dataset/kept.jsonl')]; \
+[print(x['numbers'],'->',x['target'],':',x['expression']) for x in r.sample(rows,20)]"
+```
+
+We did not find a rule the verifier misses; if a grader does, it belongs in the
+limits below, not hidden.
 
 ## Dataset — `dataset/`
 
@@ -73,7 +99,8 @@ rejected examples in `dataset/rejected_samples.jsonl`.
 ```bash
 cd solution
 python3 generate.py            # defaults: --tasks 300 --candidates 4 --p-correct 0.6 --seed 7
-python3 -m unittest discover -s tests
+python3 -m unittest discover -s tests   # 12 tests
+python3 redteam.py             # attack battery + whole-pool re-grade (exit 0 = clean)
 ```
 
 ## Limits / what's missing (honest)
