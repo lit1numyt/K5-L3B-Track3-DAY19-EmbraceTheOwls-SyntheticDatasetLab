@@ -6,10 +6,10 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 
 ## Thông tin nhóm
 
-- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng):
-- Lớp: `L3A` / `L3B`
-- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được):
-- Task nhóm chọn:
+- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng): `EmbraceTheOwls`
+- Lớp: `L3B`
+- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được): thư mục [`solution/`](solution/) trong repo này — xem [`solution/README.md`](solution/README.md)
+- Task nhóm chọn: **Countdown numbers puzzle** — ghép `+ − × ÷` và dấu ngoặc từ các số cho trước để đạt một số target (luật Countdown: mỗi số dùng tối đa số lần được liệt kê, phép chia phải chia hết, mọi kết quả trung gian là số nguyên dương)
 
 ## Thành viên
 
