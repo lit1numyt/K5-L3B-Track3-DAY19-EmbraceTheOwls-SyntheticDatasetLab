@@ -1,0 +1,27 @@
+{
+  "config": {
+    "tasks": 300,
+    "candidates_per_task": 4,
+    "p_correct": 0.6,
+    "seed": 7
+  },
+  "totals": {
+    "candidates_generated": 1200,
+    "passed": 720,
+    "failed": 480,
+    "kept_unique": 569,
+    "pass_rate": 0.6
+  },
+  "rejection_reasons": {
+    "inexact_division": 112,
+    "used_unavailable_number": 234,
+    "wrong_value": 134
+  },
+  "model_modes": {
+    "correct": 720,
+    "inexact_division": 112,
+    "invent_number": 128,
+    "lazy_literal": 106,
+    "wrong_value": 134
+  }
+}

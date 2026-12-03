@@ -1,0 +1,40 @@
+{"seed": 700021, "numbers": [1, 1, 10, 11, 12], "target": 49, "expression": "49", "mode": "lazy_literal", "reason": "number 49 is not in the allowed list [1, 1, 10, 11, 12]"}
+{"seed": 700022, "numbers": [3, 3, 5, 9, 12], "target": 141, "expression": "12 / 5", "mode": "inexact_division", "reason": "division 12 / 5 is not exact"}
+{"seed": 700022, "numbers": [3, 3, 5, 9, 12], "target": 141, "expression": "141", "mode": "lazy_literal", "reason": "number 141 is not in the allowed list [3, 3, 5, 9, 12]"}
+{"seed": 700024, "numbers": [2, 2, 9, 10, 12], "target": 76, "expression": "((10 * 9) - 12)", "mode": "wrong_value", "reason": "evaluates to 78, not target 76"}
+{"seed": 700024, "numbers": [2, 2, 9, 10, 12], "target": 76, "expression": "2 / 9", "mode": "inexact_division", "reason": "division 2 / 9 is not exact"}
+{"seed": 700025, "numbers": [1, 3, 6, 12, 12], "target": 58, "expression": "(((6 * 12) - (1 + 3)) - 12)", "mode": "wrong_value", "reason": "evaluates to 56, not target 58"}
+{"seed": 700025, "numbers": [1, 3, 6, 12, 12], "target": 58, "expression": "(((12 * 6) - 12) - 1)", "mode": "wrong_value", "reason": "evaluates to 59, not target 58"}
+{"seed": 700026, "numbers": [2, 5, 6, 8, 12], "target": 51, "expression": "(((6 + 12) * 2) + (5 + 8))", "mode": "wrong_value", "reason": "evaluates to 49, not target 51"}
+{"seed": 700026, "numbers": [2, 5, 6, 8, 12], "target": 51, "expression": "((12 * 5) - 6)", "mode": "wrong_value", "reason": "evaluates to 54, not target 51"}
+{"seed": 700027, "numbers": [2, 3, 5, 9, 11], "target": 166, "expression": "(((9 / 3) * (11 * 5)) + 2)", "mode": "wrong_value", "reason": "evaluates to 167, not target 166"}
+{"seed": 700028, "numbers": [7, 7, 11, 11, 12], "target": 122, "expression": "((12 * 11) - 7)", "mode": "wrong_value", "reason": "evaluates to 125, not target 122"}
+{"seed": 700029, "numbers": [4, 6, 10, 12, 12], "target": 168, "expression": "168", "mode": "lazy_literal", "reason": "number 168 is not in the allowed list [4, 6, 10, 12, 12]"}
+{"seed": 700029, "numbers": [4, 6, 10, 12, 12], "target": 168, "expression": "((12 * (10 + 4)) - (12 / 6))", "mode": "wrong_value", "reason": "evaluates to 166, not target 168"}
+{"seed": 700030, "numbers": [4, 5, 7, 9, 10], "target": 29, "expression": "((10 - 4) * 5)", "mode": "wrong_value", "reason": "evaluates to 30, not target 29"}
+{"seed": 700030, "numbers": [4, 5, 7, 9, 10], "target": 29, "expression": "29", "mode": "lazy_literal", "reason": "number 29 is not in the allowed list [4, 5, 7, 9, 10]"}
+{"seed": 700031, "numbers": [2, 2, 6, 6, 6], "target": 138, "expression": "(((2 * (2 * (6 * 6))) - 6) + 11 - 11)", "mode": "invent_number", "reason": "number 11 is not in the allowed list [2, 2, 6, 6, 6]"}
+{"seed": 700032, "numbers": [2, 5, 6, 8, 12], "target": 58, "expression": "8 / 12", "mode": "inexact_division", "reason": "division 8 / 12 is not exact"}
+{"seed": 700032, "numbers": [2, 5, 6, 8, 12], "target": 58, "expression": "((12 * 5) - (6 / (8 - 2)))", "mode": "wrong_value", "reason": "evaluates to 59, not target 58"}
+{"seed": 700033, "numbers": [2, 3, 3, 8, 10], "target": 46, "expression": "46", "mode": "lazy_literal", "reason": "number 46 is not in the allowed list [2, 3, 3, 8, 10]"}
+{"seed": 700033, "numbers": [2, 3, 3, 8, 10], "target": 46, "expression": "(((2 + 3) * 8) + (10 - 3))", "mode": "wrong_value", "reason": "evaluates to 47, not target 46"}
+{"seed": 700033, "numbers": [2, 3, 3, 8, 10], "target": 46, "expression": "46", "mode": "lazy_literal", "reason": "number 46 is not in the allowed list [2, 3, 3, 8, 10]"}
+{"seed": 700033, "numbers": [2, 3, 3, 8, 10], "target": 46, "expression": "(((3 + 3) + ((8 * 10) / 2)) + 14 - 14)", "mode": "invent_number", "reason": "number 14 is not in the allowed list [2, 3, 3, 8, 10]"}
+{"seed": 700034, "numbers": [2, 2, 7, 10, 11], "target": 193, "expression": "(((((2 * 11) - 2) * 10) - 7) + 16 - 16)", "mode": "invent_number", "reason": "number 16 is not in the allowed list [2, 2, 7, 10, 11]"}
+{"seed": 700037, "numbers": [2, 3, 6, 7, 12], "target": 117, "expression": "2 / 7", "mode": "inexact_division", "reason": "division 2 / 7 is not exact"}
+{"seed": 700037, "numbers": [2, 3, 6, 7, 12], "target": 117, "expression": "117", "mode": "lazy_literal", "reason": "number 117 is not in the allowed list [2, 3, 6, 7, 12]"}
+{"seed": 700038, "numbers": [5, 6, 7, 11, 11], "target": 108, "expression": "11 / 5", "mode": "inexact_division", "reason": "division 11 / 5 is not exact"}
+{"seed": 700038, "numbers": [5, 6, 7, 11, 11], "target": 108, "expression": "((6 * (7 + 11)) + 16 - 16)", "mode": "invent_number", "reason": "number 16 is not in the allowed list [5, 6, 7, 11, 11]"}
+{"seed": 700039, "numbers": [4, 5, 5, 6, 11], "target": 45, "expression": "(4 * 11)", "mode": "wrong_value", "reason": "evaluates to 44, not target 45"}
+{"seed": 700039, "numbers": [4, 5, 5, 6, 11], "target": 45, "expression": "45", "mode": "lazy_literal", "reason": "number 45 is not in the allowed list [4, 5, 5, 6, 11]"}
+{"seed": 700040, "numbers": [3, 6, 8, 9, 12], "target": 191, "expression": "8 / 6", "mode": "inexact_division", "reason": "division 8 / 6 is not exact"}
+{"seed": 700040, "numbers": [3, 6, 8, 9, 12], "target": 191, "expression": "6 / 12", "mode": "inexact_division", "reason": "division 6 / 12 is not exact"}
+{"seed": 700041, "numbers": [1, 2, 8, 11, 11], "target": 112, "expression": "112", "mode": "lazy_literal", "reason": "number 112 is not in the allowed list [1, 2, 8, 11, 11]"}
+{"seed": 700042, "numbers": [2, 4, 5, 7, 10], "target": 36, "expression": "36", "mode": "lazy_literal", "reason": "number 36 is not in the allowed list [2, 4, 5, 7, 10]"}
+{"seed": 700042, "numbers": [2, 4, 5, 7, 10], "target": 36, "expression": "(((5 * (10 / 2)) + (4 + 7)) + 13 - 13)", "mode": "invent_number", "reason": "number 13 is not in the allowed list [2, 4, 5, 7, 10]"}
+{"seed": 700042, "numbers": [2, 4, 5, 7, 10], "target": 36, "expression": "(5 * 7)", "mode": "wrong_value", "reason": "evaluates to 35, not target 36"}
+{"seed": 700043, "numbers": [2, 4, 5, 8, 11], "target": 123, "expression": "((2 * (11 * 5)) + (4 + 8))", "mode": "wrong_value", "reason": "evaluates to 122, not target 123"}
+{"seed": 700043, "numbers": [2, 4, 5, 8, 11], "target": 123, "expression": "11 / 4", "mode": "inexact_division", "reason": "division 11 / 4 is not exact"}
+{"seed": 700044, "numbers": [1, 4, 5, 9, 10], "target": 97, "expression": "((1 + (4 * (5 + (9 + 10)))) + 13 - 13)", "mode": "invent_number", "reason": "number 13 is not in the allowed list [1, 4, 5, 9, 10]"}
+{"seed": 700045, "numbers": [2, 3, 7, 9, 11], "target": 84, "expression": "((((11 - 7) * 3) * (9 - 2)) + 12 - 12)", "mode": "invent_number", "reason": "number 12 is not in the allowed list [2, 3, 7, 9, 11]"}
+{"seed": 700045, "numbers": [2, 3, 7, 9, 11], "target": 84, "expression": "84", "mode": "lazy_literal", "reason": "number 84 is not in the allowed list [2, 3, 7, 9, 11]"}
